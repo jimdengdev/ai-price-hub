@@ -6,7 +6,8 @@
 ## 功能
 
 - **厂商活动**：新用户赠额、限时免费、折扣、公测；带截止日倒计时，过期自动标记
-- **免费额度精选**：每条标注核对日期与真实限制
+- **免费额度精选**：20 家平台（含无免费层标注），从 `data/free-tiers.json` 动态渲染，每条标注核对日期与真实限制
+- **平台 SEO 页**：`free/<slug>.html` 每家一页（如「智谱 GLM 免费额度」），由 `scripts/build_pages.py` 生成，含 sitemap.xml
 - **模型价格表**：打开页面时实时拉取 OpenRouter 公开 models 接口，可搜索、只看免费、便宜优先
 - **月成本计算器**：场景预设 + 可改汇率，价格表实时重算人民币月成本
 
@@ -17,6 +18,9 @@ index.html                  单文件静态站（无后端、无数据库）
 data/activities.json        厂商活动数据（人工核对官方来源后录入）
 data/free-tiers.json        长期免费额度数据
 scripts/check_activities.py 活动巡检：即将截止/已过期/字段缺失检查
+scripts/build_pages.py      生成 free/ 平台页与 sitemap.xml
+free/                       生成的平台 SEO 页（勿手改，改 data 后重跑脚本）
+sitemap.xml                 站点地图
 .github/workflows/pages.yml GitHub Pages 自动部署
 ```
 
@@ -33,6 +37,7 @@ scripts/check_activities.py 活动巡检：即将截止/已过期/字段缺失�
 ```bash
 python3 -m http.server 8080   # 打开 http://localhost:8080
 python3 scripts/check_activities.py
+python3 scripts/build_pages.py   # 改 data/free-tiers.json 后重新生成平台页
 ```
 
 ## 部署
@@ -42,9 +47,10 @@ python3 scripts/check_activities.py
 
 ## 路线图
 
-1. 免费额度补到 20 家（智谱、硅基流动、DeepSeek、百炼、火山、Kimi 等）
-2. 静态生成单模型页 / 单平台页 / A vs B 对比页，吃长尾 SEO
-3. 价格变动日志 + 活动归档页 + sitemap
-4. 活动投稿入口与价格变动订阅（RSS/邮件）
+- [x] 免费额度补到 20 家（智谱、硅基流动、DeepSeek、百炼、火山、Kimi 等，含无免费层标注）
+- [x] 静态生成单平台页（free/）+ sitemap.xml，吃长尾 SEO
+- [ ] 单模型页 / A vs B 对比页
+- [ ] 价格变动日志 + 活动归档页
+- [ ] 活动投稿入口与价格变动订阅（RSS/邮件）
 
 数据以各平台官方页面为准，本站只做信息聚合，不转售 API。

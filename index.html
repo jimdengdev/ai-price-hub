@@ -24,7 +24,7 @@ footer{color:var(--mut);font-size:13px;line-height:1.8;margin-top:36px}a{color:v
 <p class="sub">给中文开发者的价格与免费额度查询站：不只比单价，还写清绑卡、重置周期、国内可用性这些真限制。价格表打开页面时从 OpenRouter 公开接口实时拉取；免费额度为人工核对，过期请以官方为准。</p>
 
 <h2>免费额度精选（已核对）</h2>
-<div class="grid">
+<div class="grid" id="freeTiers">
 <div class="card"><b>OpenRouter 免费模型</b><p><span class="tag">:free 模型 $0</span>，20 次/分钟；未购买 credits 时 50 次/天，累计购买 ≥$10 后 1,000 次/天（UTC 日重置）。适合原型与低频 Agent。</p><p>核对：2026-12-27 · <a href="https://openrouter.ai/models?max_price=0">官方免费模型页</a></p></div>
 <div class="card"><b>Inferaft</b><p><span class="tag">DeepSeek V4.1 Flash 每天 500 万 token</span>，Google 登录、免绑卡，活动至 2027-03-30。<span class="warn">注意：免费额度按网络限额，共享出口 IP 可能被占满。</span></p><p>核对：2026-12-23 · <a href="https://inferaft.com">inferaft.com</a></p></div>
 <div class="card"><b>Keenable 搜索 API</b><p><span class="tag">每月 100,000 次请求</span>，免绑卡、无自动扣费，额度按月重置不结转。不是大模型，是给 Agent 用的 Web Search API。</p><p>核对：2026-12-23 · <a href="https://keenable.ai">keenable.ai</a></p></div>
@@ -89,9 +89,26 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset
  document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render();});
 ['q','inM','outM','fx'].forEach(id=>$(id).addEventListener('input',render));
 $('preset').onchange=e=>{const[a,b]=e.target.value.split(',');$('inM').value=a;$('outM').value=b;render();};
-document.querySelectorAll('.act').forEach(c=>{const end=new Date(c.dataset.end+'T23:59:59');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function markActs(scope){scope.querySelectorAll('.act').forEach(c=>{const end=new Date(c.dataset.end+'T23:59:59');
  const days=Math.ceil((end-Date.now())/864e5);
- c.querySelector('.end').textContent=c.dataset.end+(days<0?'（已过期）':days===0?'（今天截止）':`（剩 ${days} 天）`);
- if(days<0)c.style.opacity=.45;});
+ c.querySelector('.end').textContent=c.dataset.end+(days<0?'（已过期）':days===0?'（今天截止）':days<=3?`（即将截止，剩 ${days} 天）`:`（剩 ${days} 天）`);
+ if(days<0)c.style.opacity=.45;});}
+markActs(document);
+async function loadFree(){try{const r=await fetch('data/free-tiers.json');if(!r.ok)throw 0;
+ const j=await r.json();
+ $('freeTiers').innerHTML=j.free_tiers.map(f=>`<div class="card"><b>${esc(f.vendor)} · ${esc(f.title)}</b>
+ <p><span class="tag">${esc(f.quota)}</span></p><p>${esc(f.conditions)}</p>
+ <p>核对：${esc(f.checked)}${f.url?` · <a href="${esc(f.url)}">官方页</a>`:''}${f.slug?` · <a href="free/${esc(f.slug)}.html">详情</a>`:''}</p></div>`).join('');
+}catch(e){/* 失败保留静态兜底卡片 */}}
+async function loadActs(){try{const r=await fetch('data/activities.json');if(!r.ok)throw 0;
+ const j=await r.json();
+ $('acts').innerHTML=j.activities.map(a=>`<div class="card act" data-end="${esc(a.end)}"><b>${esc(a.vendor)} · ${esc(a.title)}</b>
+ <p><span class="tag">${esc(a.quota)}</span></p><p>${esc(a.conditions)}</p>
+ <p>截止 <span class="end"></span> · 核对：${esc(a.checked)}${a.url?` · <a href="${esc(a.url)}">官方页</a>`:' · 以官方为准'}</p></div>`).join('')
+ +'<div class="card"><b>活动投稿 / 纠错</b><p>发现新活动或活动已结束？人工核对官方来源后上线，过期活动自动标记。</p></div>';
+ markActs($('acts'));
+}catch(e){/* 失败保留静态兜底卡片 */}}
+loadFree();loadActs();
 load();
 </script></body></html>
