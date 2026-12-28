@@ -14,7 +14,7 @@
 button{cursor:pointer}button.on{border-color:var(--acc);color:var(--acc)}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{color:var(--mut);font-weight:600}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.free{color:var(--acc);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.free{color:var(--acc);font-weight:700}.soon{border-color:#ff8a7a!important}.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700}.pill.soon{background:#5a2318;color:#ffb4a2}.pill.exp{background:#2a3350;color:var(--mut)}nav{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 4px}nav a{font-weight:600}
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.calc label{color:var(--mut);font-size:13px;display:grid;gap:6px}
 footer{color:var(--mut);font-size:13px;line-height:1.8;margin-top:36px}a{color:var(--acc2)}
 @media(max-width:640px){.hide{display:none}th,td{padding:9px 8px}}
@@ -22,8 +22,12 @@ footer{color:var(--mut);font-size:13px;line-height:1.8;margin-top:36px}a{color:v
 <span class="badge">MVP · 数据实时拉取 · 每条免费额度标注核对日期</span>
 <h1>AI API 多少钱，哪里能免费白嫖？</h1>
 <p class="sub">给中文开发者的价格与免费额度查询站：不只比单价，还写清绑卡、重置周期、国内可用性这些真限制。价格表打开页面时从 OpenRouter 公开接口实时拉取；免费额度为人工核对，过期请以官方为准。</p>
+<nav><a href="#free">免费额度</a><a href="#acts-h">厂商活动</a><a href="expiring.html">⏰ 30 天内到期</a><a href="feed.xml">📡 RSS 订阅更新</a><span class="sub" id="dataUpdated">数据更新于 —</span></nav>
 
-<h2>免费额度精选（已核对）</h2>
+<h2 id="free">免费额度精选（已核对）</h2>
+<div class="controls"><input id="fq" placeholder="搜平台，如 智谱 / groq / 免费" style="flex:1;min-width:180px">
+<button data-ff="all" class="on">全部</button><button data-ff="cn">国内可领</button><button data-ff="nocard">免绑卡</button><button data-ff="expires">有到期日</button>
+<span id="fstatus" class="sub"></span></div>
 <div class="grid" id="freeTiers">
 <div class="card"><b>OpenRouter 免费模型</b><p><span class="tag">:free 模型 $0</span>，20 次/分钟；未购买 credits 时 50 次/天，累计购买 ≥$10 后 1,000 次/天（UTC 日重置）。适合原型与低频 Agent。</p><p>核对：2026-12-27 · <a href="https://openrouter.ai/models?max_price=0">官方免费模型页</a></p></div>
 <div class="card"><b>Inferaft</b><p><span class="tag">DeepSeek V4.1 Flash 每天 500 万 token</span>，Google 登录、免绑卡，活动至 2027-03-30。<span class="warn">注意：免费额度按网络限额，共享出口 IP 可能被占满。</span></p><p>核对：2026-12-23 · <a href="https://inferaft.com">inferaft.com</a></p></div>
@@ -31,7 +35,7 @@ footer{color:var(--mut);font-size:13px;line-height:1.8;margin-top:36px}a{color:v
 <div class="card"><b>Modal 免费算力</b><p><span class="tag">每月 $30 计算额度</span>，可自部署小模型；<span class="warn">必须绑卡</span>，超额自动扣费，开通先设 $30 预算封顶。</p><p>核对：2026-12-24 · <a href="https://modal.com/pricing">官方定价</a></p></div>
 </div>
 
-<h2>厂商活动（限时，过期自动标记）</h2>
+<h2 id="acts-h">厂商活动（限时，按截止日排序）</h2>
 <p class="sub">收集各厂商的新用户赠额、限时免费、折扣与公测活动：每条标截止日、领取条件与核对日期，过期自动变灰下线。活动信息以官方页面为准。</p>
 <div class="grid" id="acts">
 <div class="card act" data-end="2027-03-30"><b>Inferaft 免费 token</b><p><span class="tag">每天 500 万 token</span>，Google 登录免绑卡。<span class="warn">免费额度按网络限额。</span></p><p>截止 <span class="end"></span> · 核对：2026-12-23 · <a href="https://inferaft.com">官方页</a></p></div>
@@ -95,19 +99,40 @@ function markActs(scope){scope.querySelectorAll('.act').forEach(c=>{const end=ne
  c.querySelector('.end').textContent=c.dataset.end+(days<0?'（已过期）':days===0?'（今天截止）':days<=3?`（即将截止，剩 ${days} 天）`:`（剩 ${days} 天）`);
  if(days<0)c.style.opacity=.45;});}
 markActs(document);
-async function loadFree(){try{const r=await fetch('data/free-tiers.json');if(!r.ok)throw 0;
- const j=await r.json();
- $('freeTiers').innerHTML=j.free_tiers.map(f=>`<div class="card"><b>${esc(f.vendor)} · ${esc(f.title)}</b>
+let freeTiers=[],freeFilter='all';
+function renderFree(){const q=$('fq').value.toLowerCase();
+ let list=freeTiers.filter(f=>(f.vendor+f.title+f.quota+f.conditions).toLowerCase().includes(q));
+ if(freeFilter==='cn')list=list.filter(f=>f.cn_available===true);
+ if(freeFilter==='nocard')list=list.filter(f=>f.no_card===true);
+ if(freeFilter==='expires')list=list.filter(f=>f.expires||f.expires_note);
+ $('freeTiers').innerHTML=list.map(f=>`<div class="card"><b>${esc(f.vendor)} · ${esc(f.title)}</b>
  <p><span class="tag">${esc(f.quota)}</span></p><p>${esc(f.conditions)}</p>
- <p>核对：${esc(f.checked)}${f.url?` · <a href="${esc(f.url)}">官方页</a>`:''}${f.slug?` · <a href="free/${esc(f.slug)}.html">详情</a>`:''}</p></div>`).join('');
+ <p>${f.cn_available===true?'<span class="pill exp">国内可领</span> ':''}${f.no_card===true?'<span class="pill exp">免绑卡</span> ':f.no_card===false?'<span class="pill soon">需绑卡/付费</span> ':''}${f.expires?`<span class="pill soon">到期 ${esc(f.expires)}</span> `:f.expires_note?`<span class="pill exp">${esc(f.expires_note)}</span> `:''}</p>
+ <p>核对：${esc(f.checked)}${f.url?` · <a href="${esc(f.url)}">官方来源</a>`:''}${f.slug?` · <a href="free/${esc(f.slug)}.html">详情</a>`:''}</p></div>`).join('')
+ ||'<div class="card">没有符合的平台，换个筛选试试（标「待核对」的字段不计入筛选）。</div>';
+ $('fstatus').textContent=`${list.length} / ${freeTiers.length} 家`;}
+async function loadFree(){try{const r=await fetch('data/free-tiers.json');if(!r.ok)throw 0;
+ const j=await r.json();freeTiers=j.free_tiers;
+ if(j.updated)$('dataUpdated').textContent='数据更新于 '+j.updated;
+ renderFree();
 }catch(e){/* 失败保留静态兜底卡片 */}}
+document.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{freeFilter=b.dataset.ff;
+ document.querySelectorAll('[data-ff]').forEach(x=>x.classList.toggle('on',x===b));renderFree();});
+$('fq').addEventListener('input',renderFree);
 async function loadActs(){try{const r=await fetch('data/activities.json');if(!r.ok)throw 0;
  const j=await r.json();
- $('acts').innerHTML=j.activities.map(a=>`<div class="card act" data-end="${esc(a.end)}"><b>${esc(a.vendor)} · ${esc(a.title)}</b>
+ const days=a=>Math.ceil((new Date(a.end+'T23:59:59')-Date.now())/864e5);
+ const acts=[...j.activities].sort((a,b)=>(days(a)<0)-(days(b)<0)||a.end.localeCompare(b.end));
+ const card=a=>{const d=days(a);return `<div class="card act${d>=0&&d<=7?' soon':''}" data-end="${esc(a.end)}"><b>${esc(a.vendor)} · ${esc(a.title)}</b>
+ <p>${d<0?'<span class="pill exp">已过期</span>':d<=7?`<span class="pill soon">⚠ 7 天内到期 · 剩 ${d} 天</span>`:`<span class="pill exp">剩 ${d} 天</span>`}</p>
  <p><span class="tag">${esc(a.quota)}</span></p><p>${esc(a.conditions)}</p>
- <p>截止 <span class="end"></span> · 核对：${esc(a.checked)}${a.url?` · <a href="${esc(a.url)}">官方页</a>`:' · 以官方为准'}</p></div>`).join('')
- +'<div class="card"><b>活动投稿 / 纠错</b><p>发现新活动或活动已结束？人工核对官方来源后上线，过期活动自动标记。</p></div>';
+ <p>截止 <span class="end"></span> · 核对：${esc(a.checked)}${a.url?` · <a href="${esc(a.url)}">官方来源</a>`:' · 以官方为准'}</p></div>`;};
+ const soon=acts.filter(a=>days(a)>=0&&days(a)<=7),rest=acts.filter(a=>!(days(a)>=0&&days(a)<=7));
+ $('acts').innerHTML=(soon.length?'<div class="card" style="grid-column:1/-1;border-color:#ff8a7a"><b>⏰ 7 天内到期，先领这些</b></div>'+soon.map(card).join(''):'')
+ +rest.map(card).join('')
+ +'<div class="card"><b>活动投稿 / 纠错</b><p>发现新活动或活动已结束？人工核对官方来源后上线，过期活动自动沉底标记。<a href="expiring.html">看 30 天内到期清单 →</a></p></div>';
  markActs($('acts'));
+ if(j.updated&&j.updated>$('dataUpdated').textContent.slice(-10))$('dataUpdated').textContent='数据更新于 '+j.updated;
 }catch(e){/* 失败保留静态兜底卡片 */}}
 loadFree();loadActs();
 load();

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "free_tiers": [
     {
       "vendor": "OpenRouter",
@@ -8,7 +8,11 @@
       "quota": "$0/token；20 次/分钟，未购买 credits 时 50 次/天，累计购买 ≥$10 后 1,000 次/天",
       "conditions": "UTC 日重置；免绑卡可用免费模型；以官方页面为准",
       "url": "https://openrouter.ai/models?max_price=0",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": true,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "智谱 GLM",
@@ -17,7 +21,11 @@
       "quota": "GLM-4.7-Flash（200K 上下文）等 Flash 模型输入/输出标免费；每日次数官方未公布",
       "conditions": "主要限并发，名单随时调整；OpenAI 兼容接口；以官方页面为准",
       "url": "https://open.bigmodel.cn",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "硅基流动 SiliconFlow",
@@ -26,7 +34,11 @@
       "quota": "一批 0 元模型覆盖对话/向量/重排/生图/语音，逐模型标注",
       "conditions": "限流固定、充值不放宽；需实名用全功能；以官方页面为准",
       "url": "https://siliconflow.cn",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "Google Gemini API",
@@ -35,7 +47,11 @@
       "quota": "Flash 约 20 次/天、Flash-Lite 约 500 次/天、Gemma 约 14,400 次/天（官方未公布确切数字，以控制台为准）",
       "conditions": "按项目计，太平洋时间零点重置；免费层内容可能用于改进产品；以官方页面为准",
       "url": "https://ai.google.dev",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": null,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "Groq",
@@ -44,7 +60,11 @@
       "quota": "主力模型约 200,000 token/天、8,000 token/分钟；请求数上限近期收紧，以控制台为准",
       "conditions": "不用绑卡；含 Whisper 免费转写；以官方页面为准",
       "url": "https://groq.com",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": true,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "Cloudflare Workers AI",
@@ -53,7 +73,11 @@
       "quota": "每天 10,000 Neurons，00:00 UTC 重置",
       "conditions": "超出 $0.011/千 Neurons；需 Cloudflare 账号，免绑卡；以官方页面为准",
       "url": "https://developers.cloudflare.com",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": true,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "讯飞星火",
@@ -62,7 +86,11 @@
       "quota": "Spark Lite 官方文档明示支持免费使用（需领免费额度）；免费总量与 QPS 官方未公布",
       "conditions": "产品页另有小模型标免费/限时免费；需注册实名；以官方页面为准",
       "url": "https://www.xfyun.cn",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "阿里云百炼",
@@ -71,7 +99,11 @@
       "quota": "多数模型每模型 100 万 token 免费额度（条目数随模型增减）",
       "conditions": "有效期 90 天；仅华北 2（北京）地域；需实名；注意开启额度用完即停；以官方页面为准",
       "url": "https://bailian.console.aliyun.com",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": "领取后有效期 90 天"
     },
     {
       "vendor": "火山方舟",
@@ -80,7 +112,11 @@
       "quota": "新用户注册发放免费推理额度，不同模型分别计算、主账号共享；每模型固定数值官方未公布",
       "conditions": "只能抵扣在线推理，不抵扣批量推理/插件/知识库；安心体验模式防超额；以官方页面为准",
       "url": "https://www.volcengine.com",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "百度千帆",
@@ -89,7 +125,11 @@
       "quota": "17 个预置模型各 100 万 token；另有实名后 20 元代金券（1 个月）",
       "conditions": "token 额度有效期 3 个月，仅抵扣预置模型在线推理；以官方页面为准",
       "url": "https://qianfan.cloud.baidu.com",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": "领取后有效期 3 个月"
     },
     {
       "vendor": "Kimi 开放平台",
@@ -98,7 +138,11 @@
       "quota": "新用户送 15 元代金券，3 个月有效",
       "conditions": "代金券非永久免费额度；实名后发放；以官方页面为准",
       "url": "https://platform.moonshot.cn",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": "代金券 3 个月有效"
     },
     {
       "vendor": "DeepSeek API",
@@ -107,7 +151,11 @@
       "quota": "API 无永久免费额度，预付按量计费；赠送余额金额官方未公布",
       "conditions": "聊天端免费与 API 是两本账；分高峰/空闲时段计价；以官方页面为准",
       "url": "https://api-docs.deepseek.com",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "Cohere",
@@ -116,7 +164,11 @@
       "quota": "1,000 次 API 调用/月",
       "conditions": "试用档限流，仅供测试评估，生产需付费 key；以官方页面为准",
       "url": "https://cohere.com",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": null,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "Fireworks AI",
@@ -125,7 +177,11 @@
       "quota": "新账号 $1 一次性赠额",
       "conditions": "用完需预付充值；无付款方式时账号暂停；以官方页面为准",
       "url": "https://fireworks.ai",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": false,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "ModelScope 魔搭",
@@ -134,7 +190,11 @@
       "quota": "约 2,000 次/天，单模型有单独上限",
       "conditions": "需绑阿里云账号并实名；开源模型为主；以官方页面为准",
       "url": "https://modelscope.cn",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "商汤 SenseNova",
@@ -143,7 +203,11 @@
       "quota": "公测期免费，每模型约 1,500 次调用/5 小时（特殊模型除外）",
       "conditions": "公测政策随时调整，转正后可能收费；以官方页面为准",
       "url": "https://www.sensenova.cn",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": true,
+      "no_card": null,
+      "expires": null,
+      "expires_note": "公测期免费，转正可能收费"
     },
     {
       "vendor": "Keenable",
@@ -152,7 +216,11 @@
       "quota": "100,000 次请求/月",
       "conditions": "免绑卡、无自动扣费；按月重置不结转；不是大模型，是 Agent 搜索 API；以官方页面为准",
       "url": "https://keenable.ai",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": true,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "Modal",
@@ -161,7 +229,11 @@
       "quota": "$30/月 GPU/CPU 计算额度",
       "conditions": "必须绑卡，超额自动扣费；开通先设 $30 预算封顶；以官方页面为准",
       "url": "https://modal.com/pricing",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": false,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "Hugging Face",
@@ -170,7 +242,11 @@
       "quota": "免费账号无月度推理额度；PRO 含 $2/月额度",
       "conditions": "按量付费，合作服务商价格透传；以官方页面为准",
       "url": "https://huggingface.co",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": null,
+      "expires": null,
+      "expires_note": null
     },
     {
       "vendor": "Together AI",
@@ -179,7 +255,11 @@
       "quota": "无免费试用；首次需购买至少 $15 额度",
       "conditions": "预付制，余额为零暂停 API；以官方页面为准",
       "url": "https://www.together.ai",
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "cn_available": null,
+      "no_card": false,
+      "expires": null,
+      "expires_note": null
     }
   ]
 }
